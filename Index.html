@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>SATHYA AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, Arial, sans-serif;
+  background: #101426;
+  color: white;
+}
+
+.app {
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  letter-spacing: 3px;
+  font-size: 25px;
+}
+
+.badge {
+  background: #163d36;
+  color: #5df5bc;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.card {
+  background: #1b2340;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 18px;
+  border: 1px solid #343e60;
+}
+
+.robot {
+  font-size: 85px;
+  text-align: center;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcome h2 {
+  margin-bottom: 5px;
+}
+
+.description {
+  color: #b7c3df;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.voice {
+  background: linear-gradient(120deg,#756bff,#bb64ed);
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.inputrow {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #10182e;
+  border: 1px solid #455174;
+  padding: 13px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+}
+
+.send {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.room {
+  background: #111a31;
+  border: 1px solid #394666;
+  padding: 17px 8px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.room span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.room strong {
+  font-size: 13px;
+}
+
+.room small {
+  display: block;
+  color: #9daecc;
+  margin-top: 5px;
+}
+
+.progress {
+  background: #34415e;
+  height: 8px;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: #5ce1c1;
+  transition: width .5s;
+}
+
+.approval {
+  background: #46351c;
+  border: 1px solid #d9a441;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
+.approval button {
+  margin: 8px 5px 0 0;
+}
+
+.approve {
+  background: #5ce1c1;
+}
+
+.cancel {
+  background: #46516a;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  color: #8793ad;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <h1>SATHYA AI</h1>
+  <span class="badge">● ONLINE PROTOTYPE</span>
+</header>
+
+<section class="card welcome">
+
+  <div class="robot">🤖</div>
+
+  <h2>Hello! I'm Sathya.</h2>
+
+  <p class="description">
+    Your personal AI companion.
+    Tell me what you need and I'll help you get it done.
+  </p>
+
+  <button class="voice" onclick="startVoice()">
+    🎙️ Speak to Sathya
+  </button>
+
+  <p id="voiceStatus" class="description">
+    Voice assistant ready.
+  </p>
+
+  <div class="inputrow">
+    <input id="command"
+      placeholder="Type your command here...">
+
+    <button class="send" onclick="processTask()">
+      GO
+    </button>
+  </div>
+
+</section>
+
+<section class="card">
+
+  <h3>🏠 My Virtual House</h3>
+
+  <p class="description">
+    Select a room to explore your assistant's capabilities.
+  </p>
+
+  <div class="rooms">
+
+    <div class="room" onclick="selectRoom('Living Room')">
+      <span>🏠</span>
+      <strong>Living Room</strong>
+      <small>AI Conversations</small>
+    </div>
+
+    <div class="room" onclick="selectRoom('Kitchen')">
+      <span>🛒</span>
+      <strong>Kitchen</strong>
+      <small>Shopping</small>
+    </div>
+
+    <div class="room" onclick="selectRoom('Study Room')">
+      <span>📚</span>
+      <strong>Study Room</strong>
+      <small>Email & Documents</small>
+    </div>
+
+    <div class="room" onclick="selectRoom('Garage')">
+      <span>🚗</span>
+      <strong>Garage</strong>
+      <small>Travel & Maps</small>
+    </div>
+
+    <div class="room" onclick="selectRoom('Finance Room')">
+      <span>💰</span>
+      <strong>Finance Room</strong>
+      <small>Financial Planning</small>
+    </div>
+
+    <div class="room" onclick="selectRoom('Care Room')">
+      <span>🏥</span>
+      <strong>Care Room</strong>
+      <small>Wellness & Appointments</small>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="card">
+
+  <h3>📊 Activity Centre</h3>
+
+  <p id="taskStatus" class="description">
+    Sathya is waiting for your instructions.
+  </p>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <div id="approval" class="approval hidden">
+
+    <strong>🔐 Your approval is required</strong>
+
+    <p id="approvalText"></p>
+
+    <button class="approve" onclick="approveTask()">
+      Approve Demo
+    </button>
+
+    <button class="cancel" onclick="cancelTask()">
+      Cancel
+    </button>
+
+    <p style="font-size:11px;color:#f5d89c">
+      Demonstration only. No real external action will occur.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="card">
+
+  <h3>🔐 Permission Centre</h3>
+
+  <label>
+    <input type="radio" name="permission"
+      value="manual" checked>
+    Ask permission every time
+  </label>
+
+  <br><br>
+
+  <label>
+    <input type="radio" name="permission"
+      value="trusted">
+    Trusted mode for approved low-risk tasks
+  </label>
+
+  <p class="description">
+    Payments and other sensitive actions will always
+    require your explicit approval.
+  </p>
+
+</section>
+
+<footer>
+  SATHYA AI · Your Personal AI Companion · Version 1.0 Prototype
+</footer>
+
+</div>
+
+<script>
+
+let currentTask = "";
+
+function selectRoom(room) {
+  document.getElementById("command").value =
+    "Open " + room;
+
+  processTask();
+}
+
+function processTask() {
+
+  const command =
+    document.getElementById("command").value.trim();
+
+  if (!command) return;
+
+  currentTask = command;
+
+  document.getElementById("approval")
+    .classList.add("hidden");
+
+  document.getElementById("taskStatus")
+    .innerText = "Sathya is analysing: " + command;
+
+  document.getElementById("progressBar")
+    .style.width = "35%";
+
+  setTimeout(() => {
+
+    document.getElementById("taskStatus")
+      .innerText =
+      "Task prepared. Waiting for your review.";
+
+    document.getElementById("progressBar")
+      .style.width = "75%";
+
+    document.getElementById("approvalText")
+      .innerText =
+      "Review your requested task: " + currentTask;
+
+    document.getElementById("approval")
+      .classList.remove("hidden");
+
+  }, 900);
+
+}
+
+function approveTask() {
+
+  document.getElementById("approval")
+    .classList.add("hidden");
+
+  document.getElementById("taskStatus")
+    .innerText =
+    "Demo approval recorded. No external action performed.";
+
+  document.getElementById("progressBar")
+    .style.width = "100%";
+
+}
+
+function cancelTask() {
+
+  document.getElementById("approval")
+    .classList.add("hidden");
+
+  document.getElementById("taskStatus")
+    .innerText = "Task cancelled.";
+
+  document.getElementById("progressBar")
+    .style.width = "0%";
+
+}
+
+function startVoice() {
+
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+
+    document.getElementById("voiceStatus")
+      .innerText =
+      "Voice recognition unavailable. Please type your command.";
+
+    return;
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "en-IN";
+
+  recognition.onstart = () => {
+    document.getElementById("voiceStatus")
+      .innerText = "Listening...";
+  };
+
+  recognition.onresult = (event) => {
+
+    const spoken =
+      event.results[0][0].transcript;
+
+    document.getElementById("command")
+      .value = spoken;
+
+    document.getElementById("voiceStatus")
+      .innerText = "You said: " + spoken;
+
+    processTask();
+
+  };
+
+  recognition.onerror = () => {
+
+    document.getElementById("voiceStatus")
+      .innerText =
+      "Microphone or speech recognition issue.";
+
+  };
+
+  recognition.start();
+
+}
+
+</script>
+
+</body>
+</html>
