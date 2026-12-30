@@ -2,477 +2,517 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
-<title>SATHYA AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SATHYA AI - Your Personal Assistant</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta name="theme-color" content="#101426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SATHYA AI">
 
 <style>
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: -apple-system, Arial, sans-serif;
-  background: #101426;
-  color: white;
-}
-
-.app {
-  max-width: 600px;
-  margin: auto;
-  padding: 22px 16px;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #101426;
+    color: white;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    padding: 22px 18px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-h1 {
-  letter-spacing: 3px;
-  font-size: 25px;
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
-.badge {
-  background: #163d36;
-  color: #5df5bc;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 11px;
+.status {
+    color: #65e6b5;
+    font-size: 12px;
+}
+
+.container {
+    padding: 15px;
+    max-width: 650px;
+    margin: auto;
 }
 
 .card {
-  background: #1b2340;
-  padding: 20px;
-  border-radius: 20px;
-  margin-top: 18px;
-  border: 1px solid #343e60;
+    background: #1b2340;
+    border: 1px solid #303b60;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.robot-area {
+    text-align: center;
+    padding: 20px 10px;
 }
 
 .robot {
-  font-size: 85px;
-  text-align: center;
-  animation: float 2s infinite ease-in-out;
+    font-size: 85px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
-.welcome {
-  text-align: center;
+h1 {
+    font-size: 25px;
+    margin: 10px 0;
 }
 
-.welcome h2 {
-  margin-bottom: 5px;
+.subtitle {
+    color: #aeb8d7;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-.description {
-  color: #b7c3df;
-  font-size: 14px;
-  line-height: 1.5;
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
 }
 
-button {
-  border: 0;
-  padding: 13px 18px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.voice {
-  background: linear-gradient(120deg,#756bff,#bb64ed);
-  color: white;
-  width: 100%;
-  margin-top: 12px;
-  font-size: 16px;
-}
-
-.inputrow {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
+.command-box {
+    display: flex;
+    gap: 8px;
 }
 
 input {
-  flex: 1;
-  min-width: 0;
-  background: #10182e;
-  border: 1px solid #455174;
-  padding: 13px;
-  border-radius: 10px;
-  color: white;
-  font-size: 14px;
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #46537d;
+    background: #10182e;
+    color: white;
+    font-size: 15px;
 }
 
-.send {
-  background: #38bdf8;
-  color: #082f49;
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary {
+    background: #8b70ff;
+    color: white;
+}
+
+.voice {
+    background: #26385e;
+    color: white;
+    width: 100%;
+    margin-top: 12px;
 }
 
 .rooms {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-  margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
 .room {
-  background: #111a31;
-  border: 1px solid #394666;
-  padding: 17px 8px;
-  border-radius: 15px;
-  text-align: center;
-  cursor: pointer;
+    background: #222d50;
+    border: 1px solid #3b4a77;
+    border-radius: 16px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
 }
 
-.room span {
-  font-size: 30px;
-  display: block;
-  margin-bottom: 7px;
+.room:active {
+    transform: scale(0.97);
 }
 
-.room strong {
-  font-size: 13px;
+.room-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 8px;
 }
 
-.room small {
-  display: block;
-  color: #9daecc;
-  margin-top: 5px;
+.room-name {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.room-description {
+    color: #aeb8d7;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
 .progress {
-  background: #34415e;
-  height: 8px;
-  border-radius: 20px;
-  margin-top: 15px;
-  overflow: hidden;
+    height: 9px;
+    background: #10182e;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
 }
 
-.progress div {
-  height: 100%;
-  width: 0%;
-  background: #5ce1c1;
-  transition: width .5s;
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #8b70ff;
+    transition: width 0.4s;
+}
+
+.activity {
+    color: #c2cbe5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.permission-option {
+    display: block;
+    background: #222d50;
+    padding: 13px;
+    border-radius: 12px;
+    margin: 9px 0;
+    font-size: 13px;
+}
+
+.permission-option input {
+    width: auto;
+    margin-right: 9px;
 }
 
 .approval {
-  background: #46351c;
-  border: 1px solid #d9a441;
-  padding: 14px;
-  margin-top: 15px;
-  border-radius: 12px;
+    display: none;
+    border: 1px solid #e7b65c;
+    background: #3a3020;
 }
 
 .approval button {
-  margin: 8px 5px 0 0;
+    margin: 8px 5px 0 0;
 }
 
 .approve {
-  background: #5ce1c1;
+    background: #2eaa79;
+    color: white;
 }
 
 .cancel {
-  background: #46516a;
-  color: white;
+    background: #a94d58;
+    color: white;
 }
 
-.hidden {
-  display: none;
+.response {
+    color: #9ce8c9;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
 }
 
 footer {
-  text-align: center;
-  color: #8793ad;
-  font-size: 11px;
-  margin: 25px 0;
+    text-align: center;
+    color: #7683a8;
+    font-size: 11px;
+    padding: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
 <header>
-  <h1>SATHYA AI</h1>
-  <span class="badge">● ONLINE PROTOTYPE</span>
+    <div class="logo">SATHYA AI</div>
+    <div class="status">● PERSONAL ASSISTANT</div>
 </header>
 
-<section class="card welcome">
+<div class="container">
 
-  <div class="robot">🤖</div>
+    <section class="card robot-area">
+        <div class="robot" id="robot">🤖</div>
+        <h1>Hello! I'm Sathya.</h1>
+        <p class="subtitle">
+            Your personal AI companion.<br>
+            Tell me what you need. I'll help you get it done.
+        </p>
+    </section>
 
-  <h2>Hello! I'm Sathya.</h2>
+    <section class="card">
+        <div class="section-title">Talk to Sathya</div>
 
-  <p class="description">
-    Your personal AI companion.
-    Tell me what you need and I'll help you get it done.
-  </p>
+        <div class="command-box">
+            <input
+                id="command"
+                type="text"
+                placeholder="What would you like me to do?"
+                onkeydown="if(event.key==='Enter') sendCommand()"
+            >
+            <button class="primary" onclick="sendCommand()">Send</button>
+        </div>
 
-  <button class="voice" onclick="startVoice()">
-    🎙️ Speak to Sathya
-  </button>
+        <button class="voice" onclick="startVoice()">
+            🎤 Tap to Speak
+        </button>
 
-  <p id="voiceStatus" class="description">
-    Voice assistant ready.
-  </p>
+        <div id="response" class="response"></div>
+    </section>
 
-  <div class="inputrow">
-    <input id="command"
-      placeholder="Type your command here...">
+    <section class="card">
+        <div class="section-title">🏠 Sathya's Virtual House</div>
 
-    <button class="send" onclick="processTask()">
-      GO
-    </button>
-  </div>
+        <p class="subtitle">
+            Choose a room to explore the different assistant capabilities.
+        </p>
 
-</section>
+        <div class="rooms">
 
-<section class="card">
+            <div class="room" onclick="openRoom('Living Room')">
+                <span class="room-icon">🛋️</span>
+                <div class="room-name">Living Room</div>
+                <div class="room-description">AI conversations</div>
+            </div>
 
-  <h3>🏠 My Virtual House</h3>
+            <div class="room" onclick="openRoom('Kitchen')">
+                <span class="room-icon">🍳</span>
+                <div class="room-name">Kitchen</div>
+                <div class="room-description">Shopping & groceries</div>
+            </div>
 
-  <p class="description">
-    Select a room to explore your assistant's capabilities.
-  </p>
+            <div class="room" onclick="openRoom('Study Room')">
+                <span class="room-icon">📚</span>
+                <div class="room-name">Study Room</div>
+                <div class="room-description">Email & documents</div>
+            </div>
 
-  <div class="rooms">
+            <div class="room" onclick="openRoom('Garage')">
+                <span class="room-icon">🚗</span>
+                <div class="room-name">Garage</div>
+                <div class="room-description">Travel & vehicles</div>
+            </div>
 
-    <div class="room" onclick="selectRoom('Living Room')">
-      <span>🏠</span>
-      <strong>Living Room</strong>
-      <small>AI Conversations</small>
-    </div>
+            <div class="room" onclick="openRoom('Finance Room')">
+                <span class="room-icon">💰</span>
+                <div class="room-name">Finance Room</div>
+                <div class="room-description">Money organisation</div>
+            </div>
 
-    <div class="room" onclick="selectRoom('Kitchen')">
-      <span>🛒</span>
-      <strong>Kitchen</strong>
-      <small>Shopping</small>
-    </div>
+            <div class="room" onclick="openRoom('Care Room')">
+                <span class="room-icon">❤️</span>
+                <div class="room-name">Care Room</div>
+                <div class="room-description">Wellness & appointments</div>
+            </div>
 
-    <div class="room" onclick="selectRoom('Study Room')">
-      <span>📚</span>
-      <strong>Study Room</strong>
-      <small>Email & Documents</small>
-    </div>
+        </div>
+    </section>
 
-    <div class="room" onclick="selectRoom('Garage')">
-      <span>🚗</span>
-      <strong>Garage</strong>
-      <small>Travel & Maps</small>
-    </div>
+    <section class="card">
+        <div class="section-title">⚙️ Activity Centre</div>
 
-    <div class="room" onclick="selectRoom('Finance Room')">
-      <span>💰</span>
-      <strong>Finance Room</strong>
-      <small>Financial Planning</small>
-    </div>
+        <div id="activity" class="activity">
+            Sathya is ready and waiting for your instructions.
+        </div>
 
-    <div class="room" onclick="selectRoom('Care Room')">
-      <span>🏥</span>
-      <strong>Care Room</strong>
-      <small>Wellness & Appointments</small>
-    </div>
+        <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+    </section>
 
-  </div>
+    <section class="card approval" id="approval">
+        <div class="section-title">🔐 Approval Required</div>
 
-</section>
+        <p id="approvalText" class="subtitle">
+            Sathya needs your permission before continuing.
+        </p>
 
-<section class="card">
+        <button class="approve" onclick="approveTask()">
+            Approve Demo
+        </button>
 
-  <h3>📊 Activity Centre</h3>
+        <button class="cancel" onclick="cancelTask()">
+            Cancel
+        </button>
+    </section>
 
-  <p id="taskStatus" class="description">
-    Sathya is waiting for your instructions.
-  </p>
+    <section class="card">
+        <div class="section-title">🛡️ Permission Centre</div>
 
-  <div class="progress">
-    <div id="progressBar"></div>
-  </div>
+        <p class="subtitle">
+            Choose how Sathya should handle permissions.
+        </p>
 
-  <div id="approval" class="approval hidden">
+        <label class="permission-option">
+            <input type="radio" name="permission" value="ask" checked>
+            Ask me every time
+        </label>
 
-    <strong>🔐 Your approval is required</strong>
+        <label class="permission-option">
+            <input type="radio" name="permission" value="trusted">
+            Trusted mode for low-risk actions
+        </label>
 
-    <p id="approvalText"></p>
+        <label class="permission-option">
+            <input type="radio" name="permission" value="restricted">
+            Restricted mode
+        </label>
 
-    <button class="approve" onclick="approveTask()">
-      Approve Demo
-    </button>
-
-    <button class="cancel" onclick="cancelTask()">
-      Cancel
-    </button>
-
-    <p style="font-size:11px;color:#f5d89c">
-      Demonstration only. No real external action will occur.
-    </p>
-
-  </div>
-
-</section>
-
-<section class="card">
-
-  <h3>🔐 Permission Centre</h3>
-
-  <label>
-    <input type="radio" name="permission"
-      value="manual" checked>
-    Ask permission every time
-  </label>
-
-  <br><br>
-
-  <label>
-    <input type="radio" name="permission"
-      value="trusted">
-    Trusted mode for approved low-risk tasks
-  </label>
-
-  <p class="description">
-    Payments and other sensitive actions will always
-    require your explicit approval.
-  </p>
-
-</section>
-
-<footer>
-  SATHYA AI · Your Personal AI Companion · Version 1.0 Prototype
-</footer>
+        <p class="subtitle">
+            Sensitive actions such as payments, purchases and sending
+            important messages must always require explicit approval.
+        </p>
+    </section>
 
 </div>
+
+<footer>
+    SATHYA AI • Your assistant, your control.
+    <br>Prototype version 0.2
+</footer>
 
 <script>
 
 let currentTask = "";
 
-function selectRoom(room) {
-  document.getElementById("command").value =
-    "Open " + room;
-
-  processTask();
+function showResponse(message) {
+    document.getElementById("response").textContent = message;
 }
 
-function processTask() {
+function setActivity(message, progress) {
+    document.getElementById("activity").textContent = message;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
 
-  const command =
-    document.getElementById("command").value.trim();
+function sendCommand() {
 
-  if (!command) return;
+    const input = document.getElementById("command");
+    const command = input.value.trim();
 
-  currentTask = command;
+    if (!command) {
+        showResponse("Please enter a command.");
+        return;
+    }
 
-  document.getElementById("approval")
-    .classList.add("hidden");
+    currentTask = command;
 
-  document.getElementById("taskStatus")
-    .innerText = "Sathya is analysing: " + command;
+    showResponse("I received your instruction: " + command);
 
-  document.getElementById("progressBar")
-    .style.width = "35%";
+    setActivity("Sathya is analysing your request...", 30);
 
-  setTimeout(() => {
+    document.getElementById("robot").textContent = "🤖";
 
-    document.getElementById("taskStatus")
-      .innerText =
-      "Task prepared. Waiting for your review.";
+    setTimeout(() => {
 
-    document.getElementById("progressBar")
-      .style.width = "75%";
+        setActivity("Preparing the next step. This is currently a demonstration.", 65);
 
-    document.getElementById("approvalText")
-      .innerText =
-      "Review your requested task: " + currentTask;
+        document.getElementById("approvalText").textContent =
+            "Demo request: " + command +
+            ". No real action will be performed.";
 
-    document.getElementById("approval")
-      .classList.remove("hidden");
+        document.getElementById("approval").style.display = "block";
 
-  }, 900);
+    }, 1000);
+}
 
+function openRoom(room) {
+
+    document.getElementById("robot").textContent = "🤖";
+
+    setActivity("Sathya is visiting the " + room + "...", 50);
+
+    showResponse(
+        "Welcome to the " + room +
+        ". This section will eventually connect to real assistant capabilities."
+    );
+
+    setTimeout(() => {
+        setActivity("You are now exploring the " + room + ".", 100);
+    }, 800);
 }
 
 function approveTask() {
 
-  document.getElementById("approval")
-    .classList.add("hidden");
+    document.getElementById("approval").style.display = "none";
 
-  document.getElementById("taskStatus")
-    .innerText =
-    "Demo approval recorded. No external action performed.";
+    setActivity("Demo approval recorded. No external action was performed.", 100);
 
-  document.getElementById("progressBar")
-    .style.width = "100%";
-
+    showResponse(
+        "Thank you. This is only a prototype. Real integrations are not connected yet."
+    );
 }
 
 function cancelTask() {
 
-  document.getElementById("approval")
-    .classList.add("hidden");
+    document.getElementById("approval").style.display = "none";
 
-  document.getElementById("taskStatus")
-    .innerText = "Task cancelled.";
+    setActivity("The demonstration task was cancelled.", 0);
 
-  document.getElementById("progressBar")
-    .style.width = "0%";
-
+    showResponse("Request cancelled.");
 }
 
 function startVoice() {
 
-  const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
 
-  if (!Recognition) {
+    if (!SpeechRecognition) {
+        showResponse(
+            "Voice recognition is not supported in this browser. Please use text input."
+        );
+        return;
+    }
 
-    document.getElementById("voiceStatus")
-      .innerText =
-      "Voice recognition unavailable. Please type your command.";
+    const recognition = new SpeechRecognition();
 
-    return;
-  }
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
 
-  const recognition = new Recognition();
+    showResponse("Listening... Speak now.");
 
-  recognition.lang = "en-IN";
+    recognition.onresult = function(event) {
 
-  recognition.onstart = () => {
-    document.getElementById("voiceStatus")
-      .innerText = "Listening...";
-  };
+        const spokenText = event.results[0][0].transcript;
 
-  recognition.onresult = (event) => {
+        document.getElementById("command").value = spokenText;
 
-    const spoken =
-      event.results[0][0].transcript;
+        showResponse("I heard: " + spokenText);
 
-    document.getElementById("command")
-      .value = spoken;
+        sendCommand();
+    };
 
-    document.getElementById("voiceStatus")
-      .innerText = "You said: " + spoken;
+    recognition.onerror = function() {
+        showResponse("Voice recognition failed. Please try again.");
+    };
 
-    processTask();
+    recognition.start();
+}
 
-  };
+// Register the service worker for offline caching.
 
-  recognition.onerror = () => {
+if ("serviceWorker" in navigator) {
 
-    document.getElementById("voiceStatus")
-      .innerText =
-      "Microphone or speech recognition issue.";
+    window.addEventListener("load", () => {
 
-  };
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => console.log("SATHYA AI service worker ready"))
+            .catch(error => console.error("Service worker error:", error));
 
-  recognition.start();
+    });
 
 }
 
